@@ -6,9 +6,8 @@ class X:
         return "X"
 
     def evaluate(self, x_value):
-        # TODO: Implement evaluation for variable X
-        # Should return an Int object with the given x_value
-        pass
+        #  returns an Int object with the given x_value
+        return Int(x_value)
 
     def simplify(self):
         # TODO (Optional Exercise): Implement simplification
@@ -24,9 +23,8 @@ class Int:
         return str(self.i)
 
     def evaluate(self, x_value):
-        # TODO: Implement evaluation for integer constant
-        # Should return an Int object with the stored integer value
-        pass
+        # returns an Int object with the stored integer value
+        return Int(self.i)
 
     def simplify(self):
         # TODO (Optional Exercise): Implement simplification
@@ -43,9 +41,14 @@ class Add:
         return repr(self.p1) + " + " + repr(self.p2)
 
     def evaluate(self, x_value):
-        # TODO: Implement evaluation for addition
-        # Should evaluate both operands and return their sum
-        pass
+        #  evaluates both operands and return their sum
+
+        #recurses if need be
+        left = self.p1.evaluate(x_value)
+        right = self.p2.evaluate(x_value)
+
+
+        return Int(left.i + right.i)
 
     def simplify(self):
         # TODO (Optional Exercise): Implement simplification
@@ -69,9 +72,13 @@ class Mul:
         return repr(self.p1) + " * " + repr(self.p2)
 
     def evaluate(self, x_value):
-        # TODO: Implement evaluation for multiplication
-        # Should evaluate both operands and return their product
-        pass
+        # evaluates both operands and return their product
+
+        #recurses if need be
+        left = self.p1.evaluate(x_value)
+        right = self.p2.evaluate(x_value)
+
+        return Int(left.i * right.i)
 
     def simplify(self):
         # TODO (Optional Exercise): Implement simplification
@@ -89,12 +96,28 @@ class Sub:
         # TODO: Implement string representation for subtraction
         # Should handle parentheses similar to Mul class
         # Hint: Look at how Mul class handles parentheses
-        pass
+
+        # make left and right as variables
+        left = repr(self.p1)
+        right = repr(self.p2)
+
+        # wrap left operand if its an "Add"
+        if isinstance(self.p1, Add):
+            left = f"( {left} )"
+
+        # wrap right operand if it's "Add" or "Sub"
+        if isinstance(self.p2, (Add, Sub)):
+            right = f"( {right} )"
+
+        # return the formatted result 
+        return f"{left} - {right}"
+        
 
     def evaluate(self, x_value):
-        # TODO: Implement evaluation for subtraction
-        # Should return the difference of the two operands
-        pass
+        # returns the difference of the two operands
+        left = self.p1.evaluate(x_value)
+        right = self.p2.evaluate(x_value)
+        return Int(left.i - right.i)
 
     def simplify(self):
         # TODO (Optional Exercise): Implement simplification
@@ -112,12 +135,33 @@ class Div:
         # TODO: Implement string representation for division
         # Should handle parentheses similar to Mul class
         # Hint: Look at how Mul class handles parentheses
-        pass
+
+        # grab the numerator/denominator 
+        numerator = repr(self.p1)
+        denominator = repr(self.p2)
+
+        # wrap numerator if it's Add, Sub, or Div
+        if isinstance(self.p1, (Add, Sub, Div)):
+            numerator = f"( {numerator} )"
+
+        # wrap denominator if it's Add, Sub, or Div
+        if isinstance(self.p2, (Add, Sub, Div)):
+            denominator = f"( {denominator} )"
+
+        # return the formatted result 
+        return f"{numerator} / {denominator}"
+
+       
 
     def evaluate(self, x_value):
-        # TODO: Implement evaluation for division
-        # Should return the quotient of the two operands (use integer division //)
-        pass
+        # returns the quotient of the two operands (use integer division //)
+        
+        # recurses if need be
+        left = self.p1.evaluate(x_value)
+        right = self.p2.evaluate(x_value)
+        
+        
+        return Int(left.i // right.i)
 
     def simplify(self):
         # TODO (Optional Exercise): Implement simplification
