@@ -43,10 +43,9 @@ class Add:
     def evaluate(self, x_value):
         #  evaluates both operands and return their sum
 
-        #recurses if need be
+        # recurses if need be
         left = self.p1.evaluate(x_value)
         right = self.p2.evaluate(x_value)
-
 
         return Int(left.i + right.i)
 
@@ -74,7 +73,7 @@ class Mul:
     def evaluate(self, x_value):
         # evaluates both operands and return their product
 
-        #recurses if need be
+        # recurses if need be
         left = self.p1.evaluate(x_value)
         right = self.p2.evaluate(x_value)
 
@@ -109,9 +108,8 @@ class Sub:
         if isinstance(self.p2, (Add, Sub)):
             right = f"( {right} )"
 
-        # return the formatted result 
+        # return the formatted result
         return f"{left} - {right}"
-        
 
     def evaluate(self, x_value):
         # returns the difference of the two operands
@@ -136,7 +134,7 @@ class Div:
         # Should handle parentheses similar to Mul class
         # Hint: Look at how Mul class handles parentheses
 
-        # grab the numerator/denominator 
+        # grab the numerator/denominator
         numerator = repr(self.p1)
         denominator = repr(self.p2)
 
@@ -148,19 +146,16 @@ class Div:
         if isinstance(self.p2, (Add, Sub, Div)):
             denominator = f"( {denominator} )"
 
-        # return the formatted result 
+        # return the formatted result
         return f"{numerator} / {denominator}"
-
-       
 
     def evaluate(self, x_value):
         # returns the quotient of the two operands (use integer division //)
-        
+
         # recurses if need be
         left = self.p1.evaluate(x_value)
         right = self.p2.evaluate(x_value)
-        
-        
+
         return Int(left.i // right.i)
 
     def simplify(self):
